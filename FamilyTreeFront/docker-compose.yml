@@ -1,0 +1,13 @@
+name: familytree
+
+services:
+  frontend:
+    build: .
+    container_name: familytree-frontend
+    restart: unless-stopped
+    environment:
+      BACKEND_URL: ${BACKEND_URL:-http://host.docker.internal:8080}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "3000:80"
