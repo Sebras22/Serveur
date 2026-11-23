@@ -1,65 +1,37 @@
 # Arbora Serveur
 
-Version auto-hébergée d'Arbora, l'application d'arbres généalogiques : comptes, arbres partageables en lecture seule (lien public ou protégé par mot de passe), membres et invitations. Ce dépôt regroupe le serveur et l'interface.
+Arbora est une application de généalogie moderne pour créer, visualiser et partager un arbre familial. La version serveur est auto-hébergée : on y crée un compte, puis on construit ses arbres et on les partage avec sa famille.
 
-| Dossier | Contenu |
+Elle existe sous deux formes : un serveur classique, avec son API et son interface web, ou une application de bureau Windows qui embarque tout le nécessaire et peut publier l'arbre sur une adresse personnelle.
+
+| Dossier | Rôle |
 |---|---|
-| [`FamilyTreeBack`](FamilyTreeBack/README.md) | API REST : Java 21, Spring Boot 3, Flyway, MySQL (H2 pour l'installeur) |
-| [`FamilyTreeFront`](FamilyTreeFront/README.md) | Interface : React, TypeScript, Vite, Mantine, React Flow, et l'application de bureau Tauri (`src-tauri`) |
+| [`FamilyTreeBack`](FamilyTreeBack/README.md) | L'API et la base de données |
+| [`FamilyTreeFront`](FamilyTreeFront/README.md) | L'interface web et l'application de bureau |
 
-Le Local (sans compte, hors ligne) et la Démo (navigateur, sans rien enregistrer) vivent dans des dépôts à part : le code de l'interface y est une copie de `FamilyTreeFront`, sans la partie compte et partage.
+## Fonctionnalités
 
-## Deux façons de l'utiliser
+- **Un arbre qui se lit d'un coup d'œil** : les générations descendent depuis les ancêtres, une échelle des années accompagne l'arbre, et les cartes dévoilent plus d'informations à mesure qu'on zoome.
+- **Un arbre qui s'explore** : déplacement, zoom, vue centrée sur une personne, mini-carte, raccourcis clavier, vue en éventail des ascendants.
+- **Des familles réelles** : plusieurs unions, enfants adoptés, beaux-parents, familles recomposées, jumeaux, mort-nés, parrains, marraines et témoins.
+- **Des dates telles qu'on les connaît** : jour, mois ou seulement l'année, avec la mention « vers ».
+- **Un coup de main pour rester juste** : les incohérences (parent plus jeune que son enfant, naissance après un décès…) sont encadrées en rouge, sans jamais bloquer la saisie.
+- **Rien n'est perdu** : corbeille, historique des modifications, détection des doublons et fusion de deux fiches.
+- **Des fiches complètes** : profession, biographie, sources avec niveau de fiabilité, commentaires, lien de parenté entre deux personnes.
+- **Un tableau de bord** par arbre, un assistant de démarrage, la recherche de personnes.
+- **Import et export GEDCOM**, le format d'échange de la généalogie.
+- **Confortable partout** : thème clair ou sombre selon le navigateur, français et anglais, interface adaptée aux écrans de téléphone.
 
-**Docker (serveur classique).** Le Back démarre avec sa base MySQL, le Front avec nginx.
+## Comptes et partage
 
-```bash
-cd FamilyTreeBack
-cp .env.example .env      # changer JWT_SECRET (32 caractères minimum)
-docker compose up --build # API http://localhost:8080/api, Swagger sur /api/swagger-ui.html
+- **Connexion** par e-mail et mot de passe, ou avec Google.
+- **Arbres partagés** : lien public en lecture seule, ou protégé par un mot de passe, avec un aperçu lorsque le lien est collé dans une messagerie.
+- **Travail à plusieurs** : propriétaire, éditeur et lecteur, avec invitations par e-mail.
+- **Vie privée** : les personnes vivantes n'apparaissent aux visiteurs qu'avec leur nom, leur prénom et leur année de naissance. Chaque utilisateur peut exporter toutes ses données ou supprimer son compte.
 
-cd ../FamilyTreeFront
-docker compose up --build # interface http://localhost:3000
-```
+## Technologies
 
-**Application de bureau Windows (installeur Tauri).** Elle embarque le serveur Java, son propre JRE et `cloudflared` ; les données sont dans `%APPDATA%\app.arbora.server\server`. Depuis `FamilyTreeFront` :
-
-```bash
-npm install
-npx tauri build --no-bundle   # compile le Front, le Back, le JRE, puis l'exécutable
-```
-
-L'exécutable se trouve dans `src-tauri/target/release/arbora-server.exe`. La compilation du Back demande Maven (ou Docker démarré).
-
-Dans les paramètres de l'application, on choisit le partage :
-
-- **Aucun** : le serveur n'écoute que sur cet ordinateur.
-- **Tailscale** : adresse créée automatiquement (Tailscale doit être installé).
-- **Cloudflare** : domaine personnel avec un jeton de tunnel, stocké dans le coffre du système.
-
-Les inscriptions sont fermées par défaut : seul le premier compte peut être créé, une case permet de les ouvrir.
-
-## Développement
-
-```bash
-# Back
-cd FamilyTreeBack
-mvn test                  # tests unitaires et d'intégration, base H2 en mémoire, sans MySQL
-
-# Front
-cd FamilyTreeFront
-npm install
-npm run dev               # http://localhost:5173, le proxy envoie /api vers le port 8080
-npm test                  # Vitest
-npm run lint && npm run knip
-cd src-tauri && cargo test
-```
-
-## Organisation du dépôt
-
-- Un seul dépôt git pour les deux dossiers. Les anciens dépôts séparés sont conservés dans les branches `legacy-back` et `legacy-front`.
-- Chaque dossier garde son propre `.gitignore` ; à la racine, seuls les fichiers `README.md` sont suivis parmi les `.md`.
-- Pas de commentaires dans le code, une interface ou un type par fichier, pas de code mort (vérifié par ESLint et knip).
+Java 21, Spring Boot, Flyway, MySQL pour l'API ; React, TypeScript, Vite, Mantine, React Flow, Motion pour l'interface ; Tauri 2 pour l'application de bureau.
 
 ## Licence
 
