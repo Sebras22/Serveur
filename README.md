@@ -60,3 +60,7 @@ cd src-tauri && cargo test
 - Un seul dépôt git pour les deux dossiers. Les anciens dépôts séparés sont conservés dans les branches `legacy-back` et `legacy-front`.
 - Chaque dossier garde son propre `.gitignore` ; à la racine, seuls les fichiers `README.md` sont suivis parmi les `.md`.
 - Pas de commentaires dans le code, une interface ou un type par fichier, pas de code mort (vérifié par ESLint et knip).
+
+## Licence
+
+Tous droits réservés. Le code est public pour être consulté ; toute copie, modification, redistribution ou réutilisation exige l'accord écrit du titulaire. Voir [`LICENSE`](LICENSE).
