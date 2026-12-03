@@ -50,6 +50,5 @@ public class HistoryEntry {
     public Long getEntityId() { return entityId; }
     public String getAction() { return action; }
     public String getLabel() { return label; }
-    public String getSnapshot() { return snapshot; }
     public Instant getCreatedAt() { return createdAt; }
 }

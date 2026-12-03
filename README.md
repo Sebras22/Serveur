@@ -2,12 +2,25 @@
 
 Arbora est une application de généalogie moderne pour créer, visualiser et partager un arbre familial. La version serveur est auto-hébergée : on y crée un compte, puis on construit ses arbres et on les partage avec sa famille.
 
-Elle existe sous deux formes : un serveur classique, avec son API et son interface web, ou une application de bureau Windows qui embarque tout le nécessaire et peut publier l'arbre sur une adresse personnelle.
+## Installation
+
+Prérequis : Node.js et Docker Desktop (lancé).
+
+```
+npm run install:server
+```
+
+Le script crée un fichier `.env` avec des mots de passe aléatoires, construit et démarre la base de données, l'API et l'interface, puis ouvre Arbora dans une fenêtre Chrome dédiée. Sous Windows, un raccourci « Arbora Serveur » est créé sur le Bureau : il démarre Docker et les conteneurs si besoin, puis ouvre la même fenêtre. Seul ce port est exposé, et uniquement sur la machine locale (`BIND_ADDRESS` dans `.env` pour changer). Le premier compte créé sert à se connecter.
+
+- Journaux : `npm run logs`.
+- Arrêt et suppression des conteneurs, données conservées : `npm run uninstall:server`. Avec `-- --remove-data`, la base est supprimée aussi.
+- Pour partager des liens hors de chez vous, placez un proxy HTTPS devant l'application, puis réglez `APP_PUBLIC_URL`, `COOKIE_SECURE=true` et `TRUSTED_PROXY` dans `.env`.
+- `REGISTRATION_OPEN=false` ferme les inscriptions une fois les comptes de la famille créés.
 
 | Dossier | Rôle |
 |---|---|
 | [`FamilyTreeBack`](FamilyTreeBack/README.md) | L'API et la base de données |
-| [`FamilyTreeFront`](FamilyTreeFront/README.md) | L'interface web et l'application de bureau |
+| [`FamilyTreeFront`](FamilyTreeFront/README.md) | L'interface web |
 
 ## Fonctionnalités
 
@@ -31,7 +44,7 @@ Elle existe sous deux formes : un serveur classique, avec son API et son interfa
 
 ## Technologies
 
-Java 21, Spring Boot, Flyway, MySQL pour l'API ; React, TypeScript, Vite, Mantine, React Flow, Motion pour l'interface ; Tauri 2 pour l'application de bureau.
+Java 21, Spring Boot, Flyway, MySQL pour l'API ; React, TypeScript, Vite, Mantine, React Flow, Motion pour l'interface.
 
 ## Licence
 

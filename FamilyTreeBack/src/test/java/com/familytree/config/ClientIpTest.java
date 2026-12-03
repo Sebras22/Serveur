@@ -35,14 +35,6 @@ class ClientIpTest {
     }
 
     @Test
-    void tailscaleTrustsOnlyTheLastForwardedAddress() {
-        MockHttpServletRequest request = request("127.0.0.1");
-        request.addHeader("X-Forwarded-For", "1.1.1.1, 2.2.2.2, 3.3.3.3");
-        request.addHeader("CF-Connecting-IP", "9.9.9.9");
-        assertEquals("3.3.3.3", new ClientIp("tailscale").resolve(request));
-    }
-
-    @Test
     void blankOrOversizedValuesAreIgnored() {
         MockHttpServletRequest request = request("127.0.0.1");
         request.addHeader("CF-Connecting-IP", "   ");

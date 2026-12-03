@@ -1,6 +1,6 @@
 # FamilyTreeFront
 
-L'interface d'Arbora : l'arbre généalogique à explorer, les fiches à remplir et les arbres à partager. Elle se sert dans un navigateur, ou dans une application de bureau Windows qui embarque aussi le serveur.
+L'interface d'Arbora : l'arbre généalogique à explorer, les fiches à remplir et les arbres à partager. Elle se sert dans un navigateur.
 
 ## Fonctionnalités
 
@@ -17,7 +17,7 @@ L'interface d'Arbora : l'arbre généalogique à explorer, les fiches à remplir
 
 ## Technologies
 
-React, TypeScript, Vite, Mantine, React Flow, Motion ; Tauri 2 pour l'application de bureau.
+React, TypeScript, Vite, Mantine, React Flow, Motion.
 
 ## Licence
 

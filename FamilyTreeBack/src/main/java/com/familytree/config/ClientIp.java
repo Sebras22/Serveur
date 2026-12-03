@@ -16,18 +16,9 @@ public class ClientIp {
     public String resolve(HttpServletRequest request) {
         String forwarded = switch (proxy) {
             case "cloudflare" -> clean(request.getHeader("CF-Connecting-IP"));
-            case "tailscale" -> lastOf(request.getHeader("X-Forwarded-For"));
             default -> null;
         };
         return forwarded != null ? forwarded : request.getRemoteAddr();
-    }
-
-    private static String lastOf(String header) {
-        if (header == null) {
-            return null;
-        }
-        String[] parts = header.split(",");
-        return clean(parts[parts.length - 1]);
     }
 
     private static String clean(String value) {

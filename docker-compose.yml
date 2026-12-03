@@ -1,0 +1,59 @@
+name: arbora-serveur
+
+services:
+  db:
+    image: mysql:8.4
+    container_name: arbora-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-familytree}
+      MYSQL_USER: ${MYSQL_USER:-familytree}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${MYSQL_ROOT_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: ./FamilyTreeBack
+    container_name: arbora-backend
+    restart: unless-stopped
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/${MYSQL_DATABASE:-familytree}
+      SPRING_DATASOURCE_USERNAME: ${MYSQL_USER:-familytree}
+      SPRING_DATASOURCE_PASSWORD: ${MYSQL_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      CORS_ORIGINS: ${APP_PUBLIC_URL:-http://localhost:3200},http://127.0.0.1:${PORT:-3200},http://localhost:${PORT:-3200}
+      APP_PUBLIC_URL: ${APP_PUBLIC_URL:-http://localhost:3200}
+      REGISTRATION_OPEN: ${REGISTRATION_OPEN:-true}
+      TRUSTED_PROXY: ${TRUSTED_PROXY:-none}
+      BRAND_NAME: ${BRAND_NAME:-Arbora}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-no-reply@familytree.local}
+      SWAGGER_ENABLED: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: ./FamilyTreeFront
+    container_name: arbora-web
+    restart: unless-stopped
+    environment:
+      BACKEND_URL: http://backend:8080
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${PORT:-3200}:80"
+    depends_on:
+      - backend
+
+volumes:
+  db_data:

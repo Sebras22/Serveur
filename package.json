@@ -1,0 +1,10 @@
+{
+  "name": "arbora-serveur",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "install:server": "node scripts/install.mjs",
+    "uninstall:server": "node scripts/uninstall.mjs",
+    "logs": "docker compose logs -f"
+  }
+}
