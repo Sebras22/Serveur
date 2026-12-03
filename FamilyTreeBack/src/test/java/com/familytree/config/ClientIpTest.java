@@ -35,6 +35,15 @@ class ClientIpTest {
     }
 
     @Test
+    void nginxUsesTheRealIpHeaderOnly() {
+        MockHttpServletRequest request = request("172.18.0.4");
+        request.addHeader("X-Real-IP", "192.168.1.20");
+        request.addHeader("X-Forwarded-For", "8.8.8.8");
+        request.addHeader("CF-Connecting-IP", "9.9.9.9");
+        assertEquals("192.168.1.20", new ClientIp("nginx").resolve(request));
+    }
+
+    @Test
     void blankOrOversizedValuesAreIgnored() {
         MockHttpServletRequest request = request("127.0.0.1");
         request.addHeader("CF-Connecting-IP", "   ");

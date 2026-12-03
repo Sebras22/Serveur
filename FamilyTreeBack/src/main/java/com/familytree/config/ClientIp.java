@@ -16,6 +16,7 @@ public class ClientIp {
     public String resolve(HttpServletRequest request) {
         String forwarded = switch (proxy) {
             case "cloudflare" -> clean(request.getHeader("CF-Connecting-IP"));
+            case "nginx" -> clean(request.getHeader("X-Real-IP"));
             default -> null;
         };
         return forwarded != null ? forwarded : request.getRemoteAddr();

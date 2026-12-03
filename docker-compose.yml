@@ -31,7 +31,7 @@ services:
       CORS_ORIGINS: ${APP_PUBLIC_URL:-http://localhost:3200},http://127.0.0.1:${PORT:-3200},http://localhost:${PORT:-3200}
       APP_PUBLIC_URL: ${APP_PUBLIC_URL:-http://localhost:3200}
       REGISTRATION_OPEN: ${REGISTRATION_OPEN:-true}
-      TRUSTED_PROXY: ${TRUSTED_PROXY:-none}
+      TRUSTED_PROXY: ${TRUSTED_PROXY:-nginx}
       BRAND_NAME: ${BRAND_NAME:-Arbora}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
       SMTP_HOST: ${SMTP_HOST:-}
@@ -50,6 +50,7 @@ services:
     restart: unless-stopped
     environment:
       BACKEND_URL: http://backend:8080
+      REAL_IP_FROM: ${REAL_IP_FROM:-127.0.0.1}
     ports:
       - "${BIND_ADDRESS:-127.0.0.1}:${PORT:-3200}:80"
     depends_on:
