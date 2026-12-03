@@ -14,7 +14,7 @@ Le serveur d'Arbora : il garde les comptes, les arbres et les personnes, appliqu
 
 ## Technologies
 
-Java 21, Spring Boot 3, Flyway, MySQL (H2 dans l'application de bureau).
+Java 21, Spring Boot 3, Flyway, MySQL.
 
 ## Licence
 
